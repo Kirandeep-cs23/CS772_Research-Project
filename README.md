@@ -1,66 +1,112 @@
+Got it 👍 Here’s the clean README content without emojis, formatted so you can copy–paste directly:
+
+---
 
 # Bayesian Heteroscedastic Regression with Deep Neural Networks
 
-[Seed paper](https://openreview.net/pdf?id=A6EquH0enk)
+Implementation and benchmarking of multiple Bayesian posterior approximation methods for heteroscedastic regression, inspired by the [seed paper](https://openreview.net/pdf?id=A6EquH0enk).
+This work was carried out as part of **CS772: Probabilistic Machine Learning (IIT Kanpur)**.
+
+---
+
+## Project Overview
+
+* Implemented and compared seven posterior approximation methods:
+
+  * Laplace (Natural NLL)
+  * Mean-field Variational Inference (MFVI)
+  * Black-box Variational Inference (BBVI)
+  * Amortized Variational Inference (AVI)
+  * Monte Carlo Dropout (MC-Dropout)
+  * Stochastic Gradient Langevin Dynamics (SGLD)
+  * Faithful Heteroscedastic Regression
+
+* Benchmarked all methods on eight UCI regression datasets (Boston Housing, Concrete, Energy, Kin8nm, Naval, Power Plant, Wine Red, Yacht).
+
+* Evaluated models using Test Negative Log-Likelihood (NLL) and Mean Squared Error (MSE) under a consistent training setup.
+
+---
 
 ## Setup
-For experiments, we used python version 3.9 and torch version 1.12.1.
 
-Additional online dependencies are listed in `requirements.txt` and have to be installed with `pip install -r requirements.txt`.
+For experiments, we used:
 
-Further, `dependencies/` contain modified versions of [`laplace-torch`](https://github.com/aleximmer/Laplace) and [`asdl`](https://github.com/kazukiosawa/asdl) and have to be installed with `pip install -e dependencies/laplace` and `pip install -e dependencies/asdl`.
-To install local utilities, run `pip install -e .` in the root directory of this repository.
+* Python 3.9
+* PyTorch 1.12.1
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+pip install -e dependencies/laplace
+pip install -e dependencies/asdl
+pip install -e .
+```
+
+Dependencies include modified versions of [`laplace-torch`](https://github.com/aleximmer/Laplace) and [`asdl`](https://github.com/kazukiosawa/asdl).
+
+---
 
 ## Implementation Details
-The author extended laplace-torch to support (natural) heteroscedastic Gaussian likelihoods and asdl to support their Fisher/GGN curvature approximations as described in the seed paper.
-The modifications can be found in `dependencies/`.
-Laplace requires the natural parameterization of the likelihood for positie semidefiniteness of the Hessian as described in the seed paper.
 
-### Models
-In `hetreg/models.py` there's implementations of an `MLP`.
+* Extended laplace-torch to support natural heteroscedastic Gaussian likelihoods.
+* Used asdl for Fisher/GGN curvature approximations.
+* Core models are implemented in `hetreg/models.py`.
+
+---
 
 ## Running Experiments
-Experiment has been performed on UCI regression dataset.
 
-For running each method, you can just run and can pass arguments as well or just change the default in the code and run it.
-For example, to run mcdropout
+Example:
 
-```
+```bash
 python run_mcdropout.py
-```
-
-to run mean_field_vi
-```
 python run_mean_field_vi.py
 ```
 
-Logs will be generated at logs/ or alternatively you can use wandb for logging as well. just change entity accordingly.
+Logs are generated in `logs/` or optionally on Weights & Biases (wandb).
 
-However, logs should give the general idea of LL and MSE
-```
-2025-05-01 23:48:56,153 - [run_mcdropout.py:165]INFO: Method: mcdropout Dataset: boston-housing
-2025-05-01 23:49:35,410 - [run_mcdropout.py:70]INFO: Best prior precision found: 1.0
-2025-05-01 23:49:39,445 - [run_mcdropout.py:109]INFO: Final test performance: MSE=0.058, LogLik=-2.752
-2025-05-01 23:49:39,445 - [run_mcdropout.py:165]INFO: Method: mcdropout Dataset: concrete
-2025-05-01 23:50:32,502 - [run_mcdropout.py:70]INFO: Best prior precision found: 0.001
-2025-05-01 23:50:36,405 - [run_mcdropout.py:109]INFO: Final test performance: MSE=0.071, LogLik=-2.730
-2025-05-01 23:50:36,405 - [run_mcdropout.py:165]INFO: Method: mcdropout Dataset: energy
-2025-05-01 23:51:27,626 - [run_mcdropout.py:70]INFO: Best prior precision found: 0.01
-2025-05-01 23:51:31,396 - [run_mcdropout.py:109]INFO: Final test performance: MSE=0.045, LogLik=-1.478
-2025-05-01 23:51:31,396 - [run_mcdropout.py:165]INFO: Method: mcdropout Dataset: kin8nm
-2025-05-01 23:52:20,459 - [run_mcdropout.py:70]INFO: Best prior precision found: 1.0
-2025-05-01 23:52:25,307 - [run_mcdropout.py:109]INFO: Final test performance: MSE=0.074, LogLik=1.316
-2025-05-01 23:52:25,307 - [run_mcdropout.py:165]INFO: Method: mcdropout Dataset: naval-propulsion-plant
-2025-05-01 23:53:21,261 - [run_mcdropout.py:70]INFO: Best prior precision found: 0.01
-2025-05-01 23:53:26,347 - [run_mcdropout.py:109]INFO: Final test performance: MSE=0.223, LogLik=4.978
-2025-05-01 23:53:26,348 - [run_mcdropout.py:165]INFO: Method: mcdropout Dataset: power-plant
-2025-05-01 23:54:16,687 - [run_mcdropout.py:70]INFO: Best prior precision found: 0.001
-2025-05-01 23:54:21,320 - [run_mcdropout.py:109]INFO: Final test performance: MSE=0.057, LogLik=-2.791
-2025-05-01 23:54:21,320 - [run_mcdropout.py:165]INFO: Method: mcdropout Dataset: wine-quality-red
-2025-05-01 23:55:02,873 - [run_mcdropout.py:70]INFO: Best prior precision found: 10.0
-2025-05-01 23:55:07,414 - [run_mcdropout.py:109]INFO: Final test performance: MSE=0.474, LogLik=-0.849
-2025-05-01 23:55:07,415 - [run_mcdropout.py:165]INFO: Method: mcdropout Dataset: yacht
-2025-05-01 23:55:52,243 - [run_mcdropout.py:70]INFO: Best prior precision found: 0.01
-2025-05-01 23:55:55,702 - [run_mcdropout.py:109]INFO: Final test performance: MSE=0.001, LogLik=-0.425
+---
+
+## Results (Sample)
+
+Example output for MC-Dropout on UCI datasets:
 
 ```
+Final test performance: MSE=0.058, LogLik=-2.752 (Boston Housing)
+Final test performance: MSE=0.071, LogLik=-2.730 (Concrete)
+...
+```
+
+Full experiment results are available in the report.
+
+---
+
+## My Contribution
+
+This was a group project (4 members).
+My specific contributions were:
+
+* Implemented Black-box Variational Inference (BBVI) and Amortized Variational Inference (AVI).
+* Applied the reparameterization trick for efficient gradient estimation.
+* Conducted experiments and integrated methods into the benchmarking pipeline.
+
+---
+
+## Future Work
+
+* Explore preconditioned SGLD (pSGLD) and Hamiltonian Monte Carlo (HMC).
+* Extend benchmarks beyond UCI to larger datasets (e.g., MNIST, CRISPR).
+* Experiment with non-Gaussian likelihoods (Poisson, Student-t, Gamma).
+
+---
+
+## References
+
+* Immer et al. Effective Bayesian Heteroscedastic Regression with Deep Neural Networks (NeurIPS 2023).
+* Stirn et al. Faithful Heteroscedastic Regression with Neural Networks (AISTATS 2022).
+* Additional references in the project report (report.pdf).
+
+---
+
+Do you want me to also draft a **shorter recruiter-friendly README** (like half this length, with only highlights and your contributions) for when people just skim your GitHub?
