@@ -1,7 +1,3 @@
-Got it 👍 Here’s the clean README content without emojis, formatted so you can copy–paste directly:
-
----
-
 # Bayesian Heteroscedastic Regression with Deep Neural Networks
 
 Implementation and benchmarking of multiple Bayesian posterior approximation methods for heteroscedastic regression, inspired by the [seed paper](https://openreview.net/pdf?id=A6EquH0enk).
